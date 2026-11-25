@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Shopping Cart - FashionArena</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .cart-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cart-items-container {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 1.5rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+    .cart-item:last-child { border-bottom: none; }
+
+    .cart-item-img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      background: #f1f5f9;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+    .cart-item-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+    }
+    .cart-item-price {
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .qty-btn:hover { background: var(--bg-subtle); border-color: #cbd5e1; }
+    .qty-val { font-weight: 700; min-width: 24px; text-align: center; }
+
+    .summary-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 1.85rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .summary-card h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.9rem;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+      border-top: 1px solid var(--border);
+      padding-top: 1.15rem;
+      margin-top: 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .empty-cart-state {
+      text-align: center;
+      padding: 4.5rem 2rem;
+      background: white;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .empty-cart-state h3 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+    .empty-cart-state p { color: var(--text-muted); margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+      <h1 style="font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em;">Shopping Cart</h1>
+      <a href="/" style="color:var(--primary); font-weight:600; font-size:0.95rem;">← Continue Shopping</a>
+    </div>
+
+    <div id="cart-content">
+      <p style="text-align: center; color: var(--text-muted); padding: 3rem;">Loading cart...</p>
+    </div>
+
+    <!-- Checkout & Order Progression Modal -->
+    <div id="checkout-modal" class="modal-overlay" style="display: none;">
+      <div class="modal-content">
+        <!-- Rendered dynamically by cart.js -->
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 FashionArena. All rights reserved.</p>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/cart.js"></script>
+</body>
+</html>
