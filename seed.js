@@ -1,3 +1,4 @@
+const bcrypt = require('bcryptjs');
 const db = require('./config/db');
 
 const sampleProducts = [
@@ -250,37 +251,189 @@ const sampleProducts = [
   }
 ];
 
+// Demo users (passwords will be hashed)
+const sampleUsers = [
+  { name: 'Aniket Dhoke', email: 'aniket@example.com', password: 'Password123!' },
+  { name: 'Sarah Mitchell', email: 'sarah@example.com', password: 'Password123!' },
+  { name: 'Marcus Chen', email: 'marcus@example.com', password: 'Password123!' },
+  { name: 'Priya Sharma', email: 'priya@example.com', password: 'Password123!' },
+  { name: 'James Wilson', email: 'james@example.com', password: 'Password123!' }
+];
+
+// Realistic orders linked to users, with discount/coupon usage
+const sampleOrders = [
+  { userIdx: 0, status: 'Delivered', couponCode: 'FASHION20', discount: 69.60, paymentMethod: 'Credit Card', shippingAddress: '124 Runway Avenue, New York, NY 10001' },
+  { userIdx: 1, status: 'Delivered', couponCode: 'WELCOME10', discount: 10.00, paymentMethod: 'PayPal', shippingAddress: '456 Vogue Street, Los Angeles, CA 90001' },
+  { userIdx: 2, status: 'Courier In Transit', couponCode: 'ARENA15', discount: 44.85, paymentMethod: 'Credit Card', shippingAddress: '789 Haute Lane, Miami, FL 33101' },
+  { userIdx: 3, status: 'Payment Authorized', couponCode: '', discount: 0, paymentMethod: 'Debit Card', shippingAddress: '321 Couture Blvd, Seattle, WA 98101' },
+  { userIdx: 4, status: 'Warehouse Packed', couponCode: 'VIP30', discount: 75.00, paymentMethod: 'Apple Pay', shippingAddress: '654 Atelier Drive, Austin, TX 73301' }
+];
+
+// Order items: each order references real products
+const sampleOrderItems = [
+  // Order 1 (Aniket): Headphones + Hoodie + Insulated Bottle
+  { orderIdx: 0, items: [{ productName: 'Sony WH-1000XM5 Wireless Headphones', qty: 1 }, { productName: 'Heavyweight French Terry Cotton Hoodie', qty: 1 }, { productName: 'Hydro Pro Insulated Steel Bottle 950ml', qty: 2 }] },
+  // Order 2 (Sarah): Watch + Yoga Mat + Candle
+  { orderIdx: 1, items: [{ productName: 'Apple Watch Series 9 GPS 45mm', qty: 1 }, { productName: 'High-Density Non-Slip Yoga Mat 6mm', qty: 1 }, { productName: 'Cedarwood & Wild Lavender Soy Candle', qty: 3 }] },
+  // Order 3 (Marcus): Camera + Tote Bag + Face Serum
+  { orderIdx: 2, items: [{ productName: 'Fujifilm X-T30 II Mirrorless Camera', qty: 1 }, { productName: 'Italian Leather Everyday Tote & Backpack', qty: 1 }, { productName: 'Organic Botanical Face Glow Serum 50ml', qty: 2 }] },
+  // Order 4 (Priya): Keyboard + Mouse + Speaker
+  { orderIdx: 3, items: [{ productName: 'Keychron Q1 Pro Wireless Mechanical Keyboard', qty: 1 }, { productName: 'Logitech MX Master 3S Ergonomic Mouse', qty: 1 }, { productName: 'Bose SoundLink Flex Bluetooth Speaker', qty: 1 }] },
+  // Order 5 (James): Runners + Sunglasses + Dutch Oven + Serum
+  { orderIdx: 4, items: [{ productName: 'Nike Air Max Retro Runners', qty: 1 }, { productName: 'Minimalist Polarized Sunglasses', qty: 2 }, { productName: 'Cast Iron Dutch Oven 5.5 Quart', qty: 1 }, { productName: 'Organic Botanical Face Glow Serum 50ml', qty: 1 }] }
+];
+
+// Cart items linked to users and products
+const sampleCartItems = [
+  { userIdx: 0, items: [{ productName: 'Mejuri 14k Solid Gold Hoop Earrings', qty: 1 }] },
+  { userIdx: 1, items: [{ productName: 'Apple Watch Series 9 GPS 45mm', qty: 1 }, { productName: 'Ceramic Matcha Whisk & Bowl Set', qty: 2 }] },
+  { userIdx: 2, items: [{ productName: 'Selvedge Denim Trucker Jacket', qty: 1 }] }
+];
+
+// Wishlist items linked to users and products
+const sampleWishlistItems = [
+  { userIdx: 0, productNames: ['Nike Air Max Retro Runners', 'Fujifilm X-T30 II Mirrorless Camera', 'Italian Leather Everyday Tote & Backpack'] },
+  { userIdx: 1, productNames: ['Heavyweight French Terry Cotton Hoodie', 'High-Density Non-Slip Yoga Mat 6mm', 'Aromatherapy Ultrasonic Mist Diffuser'] },
+  { userIdx: 2, productNames: ['Sony WH-1000XM5 Wireless Headphones', 'Merino Wool Crewneck Sweater', 'Cast Iron Dutch Oven 5.5 Quart'] },
+  { userIdx: 3, productNames: ['Ceramic Pour-Over & Glass Server Set', 'Deep Tissue Muscle Massage Gun', 'Minimalist Polarized Sunglasses'] },
+  { userIdx: 4, productNames: ['Scandinavian Ceramic Minimalist Vase', 'Adjustable Warm LED Desk Lamp', 'Organic Botanical Face Glow Serum 50ml'] }
+];
+
 function seedDatabase(force = false) {
   console.log('Checking database seed...');
 
-  const countStmt = db.prepare('SELECT COUNT(*) as count FROM products');
-  const { count } = countStmt.get();
+  const productCountStmt = db.prepare('SELECT COUNT(*) as count FROM products');
+  const productCount = productCountStmt.get().count;
 
-  if (count > 0 && !force) {
-    console.log(`Database already has ${count} products.`);
+  const userCountStmt = db.prepare('SELECT COUNT(*) as count FROM users');
+  const userCount = userCountStmt.get().count;
+
+  if (productCount > 0 && userCount > 0 && !force) {
+    console.log(`Database already seeded: ${productCount} products, ${userCount} users.`);
     return;
   }
 
   if (force) {
     console.log('Force re-seeding database...');
-    db.exec('DELETE FROM order_items; DELETE FROM cart_items; DELETE FROM products;');
+    db.exec('DELETE FROM wishlist_items; DELETE FROM order_items; DELETE FROM cart_items; DELETE FROM orders; DELETE FROM products; DELETE FROM users;');
   }
 
-  const insertStmt = db.prepare(`
+  const insertUser = db.prepare('INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)');
+  const insertProduct = db.prepare(`
     INSERT INTO products (name, description, price, image_url, category, stock, rating, review_count)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
   `);
+  const insertOrder = db.prepare(`
+    INSERT INTO orders (user_id, total, status, payment_method, shipping_address, invoice_no, discount, coupon_code)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+  const insertOrderItem = db.prepare(`
+    INSERT INTO order_items (order_id, product_id, quantity, price_at_purchase)
+    VALUES (?, ?, ?, ?)
+  `);
+  const insertCartItem = db.prepare(`
+    INSERT INTO cart_items (user_id, product_id, quantity)
+    VALUES (?, ?, ?)
+  `);
+  const insertWishlistItem = db.prepare(`
+    INSERT INTO wishlist_items (user_id, product_id)
+    VALUES (?, ?)
+  `);
+
+  // Helper: find product id by name
+  function findProductIdByName(name) {
+    const row = db.prepare('SELECT id FROM products WHERE name = ?').get(name);
+    return row ? row.id : null;
+  }
 
   db.exec('BEGIN TRANSACTION');
   try {
-    for (const p of sampleProducts) {
-      insertStmt.run(p.name, p.description, p.price, p.image_url, p.category, p.stock, p.rating, p.review_count);
+    // 1. Seed users
+    const userIds = [];
+    for (const u of sampleUsers) {
+      const hash = bcrypt.hashSync(u.password, 10);
+      const info = insertUser.run(u.name, u.email, hash);
+      userIds.push(info.lastInsertRowid);
     }
+    console.log(`Seeded ${sampleUsers.length} users.`);
+
+    // 2. Seed products (skip if already exist)
+    if (productCount === 0) {
+      for (const p of sampleProducts) {
+        insertProduct.run(p.name, p.description, p.price, p.image_url, p.category, p.stock, p.rating, p.review_count);
+      }
+      console.log(`Seeded ${sampleProducts.length} products.`);
+    } else {
+      console.log(`Products already present (${productCount}), skipping product seed.`);
+    }
+
+    // 3. Seed orders, order_items, cart_items, wishlist_items
+    const orderIds = [];
+    for (let i = 0; i < sampleOrders.length; i++) {
+      const o = sampleOrders[i];
+      const userId = userIds[o.userIdx];
+
+      // Compute order total from its items
+      let total = 0;
+      const resolvedItems = [];
+      for (const it of sampleOrderItems[i].items) {
+        const productId = findProductIdByName(it.productName);
+        if (!productId) continue;
+        const product = db.prepare('SELECT price FROM products WHERE id = ?').get(productId);
+        const lineTotal = product.price * it.qty;
+        total += lineTotal;
+        resolvedItems.push({ productId, qty: it.qty, price: product.price });
+      }
+      total = Math.round((total - o.discount) * 100) / 100;
+      if (total < 0) total = 0;
+
+      const invoiceNo = `FA-${String(i + 1).padStart(6, '0')}`;
+      const orderInfo = insertOrder.run(userId, total, o.status, o.paymentMethod, o.shippingAddress, invoiceNo, o.discount, o.couponCode);
+      const orderId = orderInfo.lastInsertRowid;
+      orderIds.push(orderId);
+
+      for (const it of resolvedItems) {
+        insertOrderItem.run(orderId, it.productId, it.qty, it.price);
+      }
+    }
+    console.log(`Seeded ${sampleOrders.length} orders with items.`);
+
+    // 4. Seed cart items
+    let cartCount = 0;
+    for (const c of sampleCartItems) {
+      const userId = userIds[c.userIdx];
+      for (const it of c.items) {
+        const productId = findProductIdByName(it.productName);
+        if (!productId) continue;
+        insertCartItem.run(userId, productId, it.qty);
+        cartCount++;
+      }
+    }
+    console.log(`Seeded ${cartCount} cart items.`);
+
+    // 5. Seed wishlist items
+    let wishCount = 0;
+    for (const w of sampleWishlistItems) {
+      const userId = userIds[w.userIdx];
+      for (const name of w.productNames) {
+        const productId = findProductIdByName(name);
+        if (!productId) continue;
+        try {
+          insertWishlistItem.run(userId, productId);
+          wishCount++;
+        } catch (e) {
+          // UNIQUE constraint — already wishlisted, ignore
+        }
+      }
+    }
+    console.log(`Seeded ${wishCount} wishlist items.`);
+
     db.exec('COMMIT');
-    console.log(`Successfully seeded ${sampleProducts.length} high-quality products!`);
+    console.log('Database seeded successfully across all tables!');
   } catch (err) {
     db.exec('ROLLBACK');
     console.error('Failed to seed:', err);
+    throw err;
   }
 }
 
@@ -290,4 +443,4 @@ if (require.main === module) {
   seedDatabase(force);
 }
 
-module.exports = { seedDatabase, sampleProducts };
+module.exports = { seedDatabase, sampleProducts, sampleUsers, sampleOrders, sampleOrderItems, sampleCartItems, sampleWishlistItems };
