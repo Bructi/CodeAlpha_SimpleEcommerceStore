@@ -1,96 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Orders & Invoices - FashionArena</title>
+  <title>Your Orders & Invoices — FashionArena</title>
   <link rel="stylesheet" href="/css/style.css">
-  <style>
-    .order-card {
-      background: var(--bg-card);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      padding: 1.75rem;
-      margin-bottom: 1.75rem;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.2s ease;
-    }
-    .order-card:hover {
-      box-shadow: var(--shadow-md);
-      border-color: #cbd5e1;
-    }
-
-    .order-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      padding-bottom: 1.15rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 1.25rem;
-    }
-
-    .order-id-group {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .order-id { font-weight: 800; font-size: 1.2rem; color: var(--text-main); }
-    .order-invoice { font-size: 0.85rem; color: var(--primary); font-weight: 600; background: var(--primary-light); padding: 0.2rem 0.55rem; border-radius: var(--radius-sm); }
-    .order-date { color: var(--text-muted); font-size: 0.875rem; margin-top: 0.2rem; }
-
-    .order-item-row {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-      padding: 0.85rem 0;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .order-item-row:last-child { border-bottom: none; }
-
-    .order-item-img {
-      width: 58px;
-      height: 58px;
-      object-fit: cover;
-      border-radius: var(--radius-sm);
-      background: #f1f5f9;
-    }
-
-    .order-item-name { flex: 1; font-weight: 600; font-size: 0.98rem; }
-    .order-item-details { color: var(--text-muted); font-size: 0.9rem; }
-
-    .order-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
-      margin-top: 0.5rem;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .order-meta-info {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
+
 <body>
   <header id="app-header"></header>
 
   <main>
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+    <div
+      style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; flex-wrap:wrap; gap:1rem;">
       <div>
-        <h1 style="font-size: 2.2rem; font-weight: 800; letter-spacing: -0.02em;">Order History & Receipts</h1>
-        <p style="color:var(--text-muted); font-size:0.95rem;">Track shipments, view details, and download official purchase invoices.</p>
+        <h1 style="font-size: 2.25rem; font-weight: 800; letter-spacing: -0.03em;">Order History & Official Receipts
+        </h1>
+        <p style="color:var(--text-muted); font-size:0.95rem;">Track shipments in real-time, view invoice breakdowns,
+          and download printable receipts.</p>
       </div>
       <a href="/" class="btn btn-secondary">Explore Catalog</a>
     </div>
 
     <div id="orders-content">
-      <p style="text-align: center; color: var(--text-muted); padding: 3rem;">Loading orders...</p>
+      <p style="text-align: center; color: var(--text-muted); padding: 4rem;">Loading order history...</p>
     </div>
 
     <!-- Receipt Modal -->
@@ -101,12 +37,11 @@
     </div>
   </main>
 
-  <footer>
-    <p>&copy; 2026 FashionArena. All rights reserved.</p>
-  </footer>
+  <footer id="app-footer"></footer>
 
   <script src="/js/api.js"></script>
   <script src="/js/app.js"></script>
   <script src="/js/orders.js"></script>
 </body>
+
 </html>

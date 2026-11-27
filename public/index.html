@@ -3,67 +3,119 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FashionArena - Premium Online Marketplace</title>
+  <title>FashionArena — Curated Premium Goods for Modern Living</title>
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body>
   <header id="app-header"></header>
 
   <main>
-    <div class="hero">
-      <h1>Curated Gear for Modern Living</h1>
-      <p>Explore our premium collection of cutting-edge electronics, sustainable apparel, and artisan home goods.</p>
-    </div>
+    <!-- Editorial Commerce Hero (Shopify / Stripe Inspired) -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <span class="hero-tag-dot"></span>
+          <span>Autumn / Winter 2026 Collection • 24 Curated Essentials</span>
+        </div>
+        <h1>Curated Design for Modern Everyday Living.</h1>
+        <p>Meticulously engineered electronics, tailored sustainable apparel, and artisan living goods crafted for timeless utility and effortless aesthetic harmony.</p>
+        
+        <div class="hero-actions">
+          <a href="#catalog-section" class="btn btn-lg" onclick="document.getElementById('catalog-section').scrollIntoView({behavior: 'smooth'}); return false;">
+            Explore Catalog <span>↓</span>
+          </a>
+          <a href="/?category=Wishlist" class="btn btn-lg btn-secondary">
+            ❤️ View Wishlist
+          </a>
+        </div>
 
-    <div class="features-strip">
+        <div class="hero-metrics">
+          <div class="hero-metric-item">
+            <span class="hero-metric-icon">⚡</span>
+            <span>VIP Next-Day Dispatch</span>
+          </div>
+          <div class="hero-metric-item">
+            <span class="hero-metric-icon">⭐</span>
+            <span>4.9/5 Rating (2.4k+ Reviews)</span>
+          </div>
+          <div class="hero-metric-item">
+            <span class="hero-metric-icon">🛡️</span>
+            <span>2-Year Full Hardware Warranty</span>
+          </div>
+          <div class="hero-metric-item">
+            <span class="hero-metric-icon">🔄</span>
+            <span>30-Day Hassle-Free Returns</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Props Strip -->
+    <section class="features-strip">
       <div class="feature-box">
         <div class="feature-icon">🚀</div>
         <div>
-          <div class="feature-title">Express Delivery</div>
-          <div class="feature-subtitle">Free shipping on orders over $50</div>
+          <div class="feature-title">Express VIP Courier</div>
+          <div class="feature-subtitle">Complimentary on orders over $100</div>
         </div>
       </div>
       <div class="feature-box">
         <div class="feature-icon">🔒</div>
         <div>
-          <div class="feature-title">Secure Checkout</div>
-          <div class="feature-subtitle">Encrypted payment & data protection</div>
+          <div class="feature-title">Bank-Grade Security</div>
+          <div class="feature-subtitle">256-bit encrypted checkout & JWT tokens</div>
         </div>
       </div>
       <div class="feature-box">
-        <div class="feature-icon">⭐</div>
+        <div class="feature-icon">✨</div>
         <div>
-          <div class="feature-title">Verified Quality</div>
-          <div class="feature-subtitle">Hand-picked premium products</div>
+          <div class="feature-title">Verified Authenticity</div>
+          <div class="feature-subtitle">100% genuine sourced designer gear</div>
         </div>
       </div>
       <div class="feature-box">
-        <div class="feature-icon">🔄</div>
+        <div class="feature-icon">🌿</div>
         <div>
-          <div class="feature-title">Easy Returns</div>
-          <div class="feature-subtitle">30-day hassle-free return policy</div>
+          <div class="feature-title">Eco-Conscious Packaging</div>
+          <div class="feature-subtitle">100% recyclable biodegradable materials</div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="controls-bar">
-      <div class="categories" id="categories-container">
-        <button class="cat-btn active" data-category="All">All Products</button>
-      </div>
-      <div class="search-wrapper">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="search-box" class="search-input" placeholder="Search 24+ items...">
-      </div>
-    </div>
+    <!-- Controls Bar: Category Filter Pills, Live Search & Sorter -->
+    <section id="catalog-section">
+      <div class="controls-bar">
+        <div class="categories" id="categories-container">
+          <button class="cat-btn active" data-category="All">All Products</button>
+        </div>
 
-    <div id="product-grid" class="product-grid">
-      <p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 3rem;">Loading curated catalog...</p>
-    </div>
+        <div class="controls-right">
+          <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search-box" class="search-input" placeholder="Search 24+ curated pieces...">
+            <button id="search-clear-btn" class="search-clear-btn" title="Clear search">✕</button>
+          </div>
+
+          <select id="sort-select" class="sort-select" aria-label="Sort products">
+            <option value="featured">Featured Collection</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Customer Rated</option>
+            <option value="name">Alphabetical (A-Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Live Catalog Grid -->
+      <div id="product-grid" class="product-grid">
+        <p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 3rem;">Loading curated catalog...</p>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 FashionArena. All rights reserved.</p>
-  </footer>
+  <footer id="app-footer"></footer>
 
   <script src="/js/api.js"></script>
   <script src="/js/app.js"></script>

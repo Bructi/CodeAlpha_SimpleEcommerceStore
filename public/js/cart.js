@@ -124,7 +124,12 @@ async function loadCart() {
                 <input type="text" id="coupon-code-input" placeholder="e.g. FASHION20 or ARENA15">
                 <button class="btn btn-sm btn-secondary" onclick="applyCoupon(${subtotal})">Apply</button>
               </div>
-              <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.35rem;">Try code <strong>FASHION20</strong> for 20% off!</div>
+              <div style="display:flex; align-items:center; gap:0.4rem; margin-top:0.5rem; flex-wrap:wrap;">
+                <span style="font-size:0.75rem; color:var(--text-muted);">Quick Apply:</span>
+                <button type="button" class="btn-demo-fill" onclick="quickApplyCoupon('FASHION20', ${subtotal})">FASHION20 (-20%)</button>
+                <button type="button" class="btn-demo-fill" onclick="quickApplyCoupon('ARENA15', ${subtotal})">ARENA15 (-15%)</button>
+                <button type="button" class="btn-demo-fill" onclick="quickApplyCoupon('VIP30', ${subtotal})">VIP30 (-30%)</button>
+              </div>
             `}
           </div>
 
@@ -143,6 +148,12 @@ async function loadCart() {
   } catch (err) {
     container.innerHTML = `<p style="text-align:center; color: var(--danger);">Failed to load cart: ${err.message}</p>`;
   }
+}
+
+function quickApplyCoupon(code, subtotal) {
+  const input = document.getElementById('coupon-code-input');
+  if (input) input.value = code;
+  applyCoupon(subtotal);
 }
 
 async function applyCoupon(subtotal) {

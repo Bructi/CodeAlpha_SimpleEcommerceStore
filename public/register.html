@@ -1,44 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Register - FashionArena</title>
+  <title>Create an Account — FashionArena Pro</title>
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
+
 <body>
   <header id="app-header"></header>
 
   <main>
     <div class="form-container">
-      <h2>Create an Account</h2>
+      <div style="text-align: center;">
+        <div class="form-header-badge">✨</div>
+        <h2>Create an Account</h2>
+        <p class="form-subtitle">Join FashionArena to unlock private seasonal collections, fast checkout, and wishlist
+          sync.</p>
+      </div>
+
       <form id="register-form">
         <div class="form-group">
           <label for="name">Full Name</label>
-          <input type="text" id="name" required placeholder="John Doe">
+          <input type="text" id="name" required placeholder="Alex Mercer" autocomplete="name">
         </div>
         <div class="form-group">
           <label for="email">Email Address</label>
-          <input type="email" id="email" required placeholder="you@example.com">
+          <input type="email" id="email" required placeholder="alex@example.com" autocomplete="email">
         </div>
         <div class="form-group">
-          <label for="password">Password</label>
-          <input type="password" id="password" required minlength="6" placeholder="At least 6 characters">
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.45rem;">
+            <label for="password" style="margin-bottom:0;">Password</label>
+            <span style="font-size:0.8rem; color:var(--text-light); cursor:pointer;"
+              onclick="togglePasswordVisibility('password', this)">Show</span>
+          </div>
+          <input type="password" id="password" required minlength="6" placeholder="Minimum 6 characters"
+            autocomplete="new-password">
         </div>
-        <button type="submit" class="btn" style="width: 100%; margin-top: 0.5rem;">Create Account</button>
+        <button type="submit" class="btn btn-lg btn-block" style="margin-top: 0.75rem;">Create Account</button>
       </form>
-      <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">
-        Already have an account? <a href="/login.html" style="color: var(--primary); font-weight: 600;">Sign in here</a>
+
+      <p style="text-align: center; margin-top: 1.75rem; font-size: 0.92rem; color: var(--text-muted);">
+        Already registered? <a href="/login.html" style="color: var(--primary); font-weight: 700;">Sign in here</a>
       </p>
     </div>
   </main>
 
-  <footer>
-    <p>&copy; 2026 FashionArena. All rights reserved.</p>
-  </footer>
+  <footer id="app-footer"></footer>
 
   <script src="/js/api.js"></script>
   <script src="/js/app.js"></script>
   <script src="/js/auth.js"></script>
+  <script>
+    function togglePasswordVisibility(fieldId, triggerEl) {
+      const field = document.getElementById(fieldId);
+      if (!field) return;
+      if (field.type === 'password') {
+        field.type = 'text';
+        triggerEl.textContent = 'Hide';
+      } else {
+        field.type = 'password';
+        triggerEl.textContent = 'Show';
+      }
+    }
+  </script>
 </body>
+
 </html>
