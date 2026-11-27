@@ -6,7 +6,7 @@
 [![JWT](https://img.shields.io/badge/Auth-JWT%20%2B%20bcryptjs-blue)](https://jwt.io/)
 
 > **CodeAlpha Full Stack Development Internship — Task 1**  
-> A production-grade, responsive e-commerce web platform engineered with vanilla ES6+ JavaScript, Node.js, Express, and high-performance native SQLite (`node:sqlite`). Styled using a custom design system inspired by **Shopify**, **Stripe**, **Apple**, and **Nike** via the `awesome-design-md` specification.
+> A production-grade, responsive e-commerce web platform engineered with vanilla ES6+ JavaScript, Node.js, Express, and high-performance native SQLite (`node:sqlite`).
 
 ---
 
@@ -73,22 +73,6 @@ The interface was refined following the curated design guidelines of industry-le
 | **Color System**  | Stripe & Shopify | Electric sapphire primary (`#4f46e5`), high-contrast slate ink (`#090d16`), soft surfaces (`#f8fafc`), and crisp hairlines (`#e2e8f0`).                                        |
 | **Navbar**        | Apple            | Sticky glassmorphic bar (`backdrop-filter: blur(18px)`) with brand logo icon box and floating cart counter.                                                                    |
 | **Cards & Pills** | Nike & Shopify   | Pill category buttons, rounded stock capsules, image zoom on hover (`1.05x`), and micro-elevations.                                                                            |
-
----
-
-## 📸 Screenshots Showcase
-
-| 1. Homepage & Curated Catalog | 2. Product Details & Swatches |
-| :---------------------------: | :---------------------------: |
-|     ![Homepage](ss-1.png)     | ![Product Details](ss-2.png)  |
-
-|    3. Shopping Bag & Checkout    |       4. Real-Time Delivery Tracker        |
-| :------------------------------: | :----------------------------------------: |
-| ![Cart & Promo Engine](ss-3.png) | ![Order Simulation](ss-6-receipt-main.png) |
-
-|     5. User Registration      | 6. User Login with 1-Click Demo |
-| :---------------------------: | :-----------------------------: |
-| ![Registration](ss-4-reg.png) | ![Login Screen](ss-5-login.png) |
 
 ---
 
@@ -234,19 +218,6 @@ For evaluation and testing, you can use the pre-seeded account or click the **"Q
 - `GET /api/wishlist` — Get user's saved wishlist products.
 - `GET /api/wishlist/ids` — Get array of saved product IDs.
 - `POST /api/wishlist/toggle` — Add or remove product from wishlist (`{ productId }`).
-
----
-
-## ✅ Internship Evaluation Criteria Met
-
-- [x] **Repository Name:** `CodeAlpha_SimpleEcommerceStore`
-- [x] **Product Catalog:** Comprehensive catalog browsing with category tabs and search.
-- [x] **Product Details Page:** Dedicated page with stock indicators, quantity selectors, specifications, and swatches.
-- [x] **Shopping Cart:** Add, update quantity, remove items, live badge counter, and subtotal calculations.
-- [x] **User Authentication:** Secure JWT-based registration and login with bcrypt password hashing.
-- [x] **Order Processing & Database:** Complete order placement, stock tracking, order history, and SQLite persistence.
-- [x] **Responsive Design:** Mobile-friendly layouts tested across viewport breakpoints.
-- [x] **Design Polish:** Elevated with modern design tokens following `awesome-design-md`.
 
 ---
 

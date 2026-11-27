@@ -135,9 +135,10 @@ header {
 }
 
 .nav-container {
-  max-width: 1240px;
+  max-width: 1540px;
+  width: 95%;
   margin: 0 auto;
-  padding: 0.95rem 2rem;
+  padding: 0.95rem 1rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -369,10 +370,10 @@ header {
    ========================================================================== */
 main {
   flex: 1;
-  max-width: 1240px;
-  width: 100%;
+  max-width: 1540px;
+  width: 95%;
   margin: 0 auto;
-  padding: 2rem 2rem 4rem;
+  padding: 2rem 1rem 4rem;
 }
 
 /* ==========================================================================
@@ -1882,7 +1883,8 @@ footer {
 }
 
 .footer-container {
-  max-width: 1240px;
+  max-width: 1540px;
+  width: 95%;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1.2fr;
@@ -1927,7 +1929,8 @@ footer {
 }
 
 .footer-bottom {
-  max-width: 1240px;
+  max-width: 1540px;
+  width: 95%;
   margin: 0 auto;
   padding-top: 2rem;
   border-top: 1px solid var(--border);
