@@ -139,7 +139,7 @@ CodeAlpha_SimpleEcommerceStore/
 1. **Clone the repository:**
 
    ```bash
-   git clone https://github.com/<your-username>/CodeAlpha_SimpleEcommerceStore.git
+   git clone https://github.com/Bructi/CodeAlpha_SimpleEcommerceStore.git
    cd CodeAlpha_SimpleEcommerceStore
    ```
 
