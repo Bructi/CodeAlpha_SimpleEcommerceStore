@@ -221,6 +221,12 @@ For evaluation and testing, you can use the pre-seeded account or click the **"Q
 
 ---
 
+## Screenshots
+
+<img src="pics/ss-1.png"  width=50%/><img src="pics/ss-2.png"  width=50%/>
+<img src="pics/ss-3.png"  width=50%/><img src="pics/ss-4-reg.png"  width=50%/>
+<img src="pics/ss-5-login.png"  width=50%/><img src="pics/ss-6-receipt-main.png"  width=50%/>
+
 ## 📄 License
 
 This project is licensed under the [ISC License](LICENSE). Built for educational demonstration and internship submission for **CodeAlpha**.
